@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Rabi's Neon Heart Arcade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Sora:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="bg-layer" aria-hidden="true">
+        <span class="neon-blob a"></span>
+        <span class="neon-blob b"></span>
+        <span class="neon-blob c"></span>
+        <span class="grid-overlay"></span>
+    </div>
+
+    <section id="loader" class="loader" aria-live="polite">
+        <video id="loader-video" class="loader-video" autoplay muted loop playsinline preload="auto">
+            <source src="assets/loader-whisk.mp4" type="video/mp4" />
+        </video>
+        <div class="loader-shell">
+            <p class="loader-label">Neon Heart Arcade</p>
+            <div class="hello-mask">
+                <div id="hello-track" class="hello-track"></div>
+            </div>
+            <p class="loader-question">would you be my valentine?</p>
+            <div class="loader-progress">
+                <span id="loader-progress-bar"></span>
+            </div>
+            <div class="loader-orbits" aria-hidden="true">
+                <span>💞</span><span>✨</span><span>🔥</span><span>🎮</span>
+            </div>
+            <p class="loader-credit">by rabi</p>
+        </div>
+    </section>
+
+    <section id="entry-gate" class="entry-gate hidden" aria-live="polite">
+        <div class="gate-card glass">
+            <p class="gate-kicker">ACCESS CHECK</p>
+            <h2>Launch The Arcade</h2>
+            <p class="gate-sub">Tap <strong>Yes</strong> to open. <strong>No</strong> tries to escape.</p>
+            <div id="gate-arena" class="gate-arena">
+                <button id="gate-yes-btn" class="primary-btn big" type="button">Yes</button>
+                <button id="gate-no-btn" class="ghost-btn no-btn" type="button">No</button>
+            </div>
+            <p id="gate-status" class="result-text">The No button is already nervous.</p>
+        </div>
+    </section>
+
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
+
+    <main id="app" class="app hidden">
+        <header class="topbar glass">
+            <div class="header-left">
+                <span class="neon-brand">Neon Heart</span>
+            </div>
+            <div class="header-right">
+                <button id="audio-toggle" class="icon-btn" aria-label="Toggle Audio">🔊</button>
+            </div>
+        </header>
+        <div>
+            <h1>Neon Heart Arcade</h1>
+            <p>Arcade stack packed with mini games, effects, and chaotic cute energy.</p>
+        </div>
+        <div class="toggle-row">
+            <span class="chip static-chip">Now Playing: Starlight Bounce</span>
+            <span class="chip static-chip">SFX: Hyper</span>
+        </div>
+        </header>
+
+        <section class="marquee glass" aria-label="Live ticker">
+            <div class="marquee-track">
+                <span>🔥 FLAMES SHOWDOWN</span>
+                <span>💘 YES QUEST</span>
+                <span>⚡ PULSE LOCK</span>
+                <span>🎡 FORTUNE WHEEL</span>
+                <span>💖 HEART TAP RUSH</span>
+                <span>🎁 SECRET BOXES</span>
+                <span>📡 LOVE METER</span>
+            </div>
+        </section>
+
+        <section id="game-grid" class="game-grid" aria-label="Mini game selector">
+            <button class="game-tile active" data-panel="proposal" type="button">
+                <span class="tile-emoji">💌</span>
+                <span class="tile-title">Yes Quest</span>
+                <span class="tile-desc">Catch the No button. Claim the Yes.</span>
+            </button>
+            <button class="game-tile" data-panel="flames" type="button">
+                <span class="tile-emoji">🔥</span>
+                <span class="tile-title">FLAMES</span>
+                <span class="tile-desc">Animated elimination fate reveal.</span>
+            </button>
+            <button class="game-tile" data-panel="taprush" type="button">
+                <span class="tile-emoji">💖</span>
+                <span class="tile-title">Heart Tap Rush</span>
+                <span class="tile-desc">Hit the glowing heart before it jumps.</span>
+            </button>
+            <button class="game-tile" data-panel="pulse" type="button">
+                <span class="tile-emoji">⚡</span>
+                <span class="tile-title">Pulse Lock</span>
+                <span class="tile-desc">Stop the pulse inside the target window.</span>
+            </button>
+            <button class="game-tile" data-panel="lovemeter" type="button">
+                <span class="tile-emoji">📡</span>
+                <span class="tile-title">Love Meter</span>
+                <span class="tile-desc">Scan chemistry energy levels.</span>
+            </button>
+            <button class="game-tile" data-panel="reveal" type="button">
+                <span class="tile-emoji">🎁</span>
+                <span class="tile-title">Secret Boxes</span>
+                <span class="tile-desc">Tap to reveal sweet note drops.</span>
+            </button>
+            <button class="game-tile" data-panel="fortune" type="button">
+                <span class="tile-emoji">🎡</span>
+                <span class="tile-title">Fortune Wheel</span>
+                <span class="tile-desc">Spin for surprise date missions.</span>
+            </button>
+            <button class="game-tile" data-panel="memory" type="button">
+                <span class="tile-emoji">🧩</span>
+                <span class="tile-title">Neon Pairs</span>
+                <span class="tile-desc">Flip to match the glowing pairs.</span>
+            </button>
+        </section>
+
+        <section class="panel-stack">
+            <article id="panel-proposal" class="game-panel glass active" data-panel-id="proposal">
+                <h2>Yes Quest Arena</h2>
+                <p class="panel-sub">No escapes. Yes unlocks instant celebration.</p>
+                <div id="proposal-arena" class="proposal-arena">
+                    <button id="yes-btn" class="primary-btn big" type="button">Yes</button>
+                    <button id="no-btn" class="ghost-btn no-btn" type="button">No</button>
+                </div>
+                <p id="proposal-status" class="result-text">Tip: move your cursor close to No.</p>
+            </article>
+
+            <article id="panel-flames" class="game-panel glass" data-panel-id="flames">
+                <h2>FLAMES Reactor</h2>
+                <p class="panel-sub">Animated countdown: letters eliminate one by one.</p>
+                <div class="field-row">
+                    <input id="flames-name-a" type="text" maxlength="24" value="Rabi" placeholder="First name" />
+                    <input id="flames-name-b" type="text" maxlength="24" value="Valentine" placeholder="Second name" />
+                </div>
+                <button id="flames-run" class="primary-btn" type="button">Run FLAMES Sequence</button>
+                <div id="flames-wheel" class="flames-wheel" aria-label="FLAMES letters">
+                    <span data-letter="F">F</span>
+                    <span data-letter="L">L</span>
+                    <span data-letter="A">A</span>
+                    <span data-letter="M">M</span>
+                    <span data-letter="E">E</span>
+                    <span data-letter="S">S</span>
+                </div>
+                <p id="flames-result" class="result-text">Enter names and run the sequence.</p>
+            </article>
+
+            <article id="panel-taprush" class="game-panel glass" data-panel-id="taprush">
+                <div class="panel-header">
+                    <button class="back-btn icon-btn">←</button>
+                    <h2>Heart Tap Rush</h2>
+                </div>
+                <p class="panel-sub">Fast taps only. Every miss hurts your score.</p>
+                <div class="stat-row">
+                    <span>Score: <strong id="tap-score">0</strong></span>
+                    <span>Time: <strong id="tap-time">15.0</strong>s</span>
+                    <span>Best: <strong id="tap-best">0</strong></span>
+                </div>
+                <div id="tap-grid" class="tap-grid" aria-label="Heart tap grid"></div>
+                <button id="tap-start" class="primary-btn" type="button">Start Rush</button>
+                <p id="tap-status" class="result-text">Tap start when ready.</p>
+            </article>
+
+            <article id="panel-pulse" class="game-panel glass" data-panel-id="pulse">
+                <div class="panel-header">
+                    <button class="back-btn icon-btn">←</button>
+                    <h2>Pulse Lock</h2>
+                </div>
+                <p class="panel-sub">Stop the moving signal inside the target zone.</p>
+                <div class="stat-row">
+                    <span>Rounds: <strong id="pulse-rounds">0</strong></span>
+                    <span>Hits: <strong id="pulse-hits">0</strong></span>
+                    <span>Best Streak: <strong id="pulse-best">0</strong></span>
+                </div>
+                <div id="pulse-track" class="pulse-track" aria-label="Pulse lock track">
+                    <span id="pulse-target" class="pulse-target"></span>
+                    <span id="pulse-marker" class="pulse-marker"></span>
+                </div>
+                <button id="pulse-btn" class="primary-btn" type="button">Start Pulse</button>
+                <p id="pulse-status" class="result-text">Wait for the target zone, then stop the pulse.</p>
+            </article>
+
+            <article id="panel-lovemeter" class="game-panel glass" data-panel-id="lovemeter">
+                <div class="panel-header">
+                    <button class="back-btn icon-btn">←</button>
+                    <h2>Love Meter Scan</h2>
+                </div>
+                <p class="panel-sub">Enter names and run the chemistry scanner.</p>
+                <div class="field-row">
+                    <input id="meter-name-a" type="text" maxlength="24" value="Rabi" placeholder="Name A" />
+                    <input id="meter-name-b" type="text" maxlength="24" value="Valentine" placeholder="Name B" />
+                </div>
+                <button id="meter-run" class="primary-btn" type="button">Scan Love Energy</button>
+                <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="meter-fill"></span>
+                </div>
+                <p id="meter-percent" class="meter-percent">0%</p>
+                <p id="meter-result" class="result-text">Scanner idle.</p>
+            </article>
+
+            <article id="panel-reveal" class="game-panel glass" data-panel-id="reveal">
+                <div class="panel-header">
+                    <button class="back-btn icon-btn">←</button>
+                    <h2>Secret Boxes</h2>
+                </div>
+                <p class="panel-sub">Tap each box to reveal tiny valentine notes.</p>
+                <div id="reveal-grid" class="reveal-grid" aria-label="Reveal boxes"></div>
+                <button id="reveal-reset" class="primary-btn" type="button">Shuffle Boxes</button>
+                <p id="reveal-status" class="result-text">0 / 9 opened</p>
+            </article>
+
+            <article id="panel-fortune" class="game-panel glass" data-panel-id="fortune">
+                <div class="panel-header">
+                    <button class="back-btn icon-btn">←</button>
+                    <h2>Fortune Wheel</h2>
+                </div>
+                <p class="panel-sub">Spin for playful date-night challenges.</p>
+                <div class="fortune-stage">
+                    <div class="fortune-pointer">▼</div>
+                    <div id="fortune-wheel" class="fortune-wheel" aria-label="Fortune wheel">
+                        <span>🍓</span><span>🎧</span><span>🌙</span><span>🍿</span><span>🧁</span><span>🕺</span><span>🎨</span><span>📸</span>
+                    </div>
+                </div>
+                <button id="fortune-spin" class="primary-btn" type="button">Spin Fortune</button>
+                <p id="fortune-result" class="result-text">Spin to get your mission.</p>
+            </article>
+
+            <article id="panel-memory" class="game-panel glass" data-panel-id="memory">
+                <div class="panel-header">
+                    <button class="back-btn icon-btn">←</button>
+                    <h2>Neon Pairs</h2>
+                </div>
+                <p class="panel-sub">Find all matching pairs to win.</p>
+                <div class="stat-row">
+                    <span>Moves: <strong id="memory-moves">0</strong></span>
+                    <span>Best: <strong id="memory-best">-</strong></span>
+                </div>
+                <div id="memory-grid" class="memory-grid" aria-label="Memory match grid"></div>
+                <button id="memory-reset" class="primary-btn" type="button">Reset Game</button>
+                <p id="memory-status" class="result-text">Flip a card to start.</p>
+            </article>
+        </section>
+
+        <section class="bonus-grid">
+            <article class="bonus-card glass">
+                <h3>Spark Wall</h3>
+                <p>Tap anywhere inside to spawn emoji sparks.</p>
+                <div id="spark-wall" class="spark-wall" aria-label="Spark wall"></div>
+                <p class="result-text">Sparks spawned: <strong id="spark-count">0</strong></p>
+            </article>
+            <article class="bonus-card glass">
+                <h3>Arcade Vibe Feed</h3>
+                <p id="vibe-quote" class="result-text">Loading vibes...</p>
+                <div class="quest-list">
+                    <span>1. Win one FLAMES round</span>
+                    <span>2. Score 8+ in Tap Rush</span>
+                    <span>3. Hit Pulse target 3 times</span>
+                    <span>4. Open all Secret Boxes</span>
+                </div>
+                <button id="reset-all" class="text-btn danger-text"
+                    style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+                    Reset All Progress
+                </button>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
